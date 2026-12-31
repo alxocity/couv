@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex, nofollow">
+<title>NAROL Heating &amp; Cooling service checker</title>
+<link rel="stylesheet" href="../themes/default.css">
+<link rel="stylesheet" href="../themes/narol.css">
+</head>
+<body>
+<div class="wrap">
+<h1>Service checker</h1>
+<p>Answers use the services and cities named on the shop website.</p>
+<label for="service">What do you need help with?</label>
+<input id="service" name="service" value="AC Repair">
+<div class="chips" id="service-chips"><button type="button" class="chip" data-fill="service">Mini-Split Installation</button><button type="button" class="chip" data-fill="service">Furnace Installation</button><button type="button" class="chip" data-fill="service">AC Repair</button><button type="button" class="chip" data-fill="service">Heat Pump Installation &amp; Repair</button><button type="button" class="chip" data-fill="service">Ductwork</button><button type="button" class="chip" data-fill="service">HVAC Maintenance</button><button type="button" class="chip" data-fill="service">Thermostat Installation &amp; Repair</button><button type="button" class="chip" data-fill="service">Kitchen Hood Installation</button><button type="button" class="chip" data-fill="service">Bathroom &amp; Laundry Vents</button><button type="button" class="chip" data-fill="service">Exhaust Fan Installation &amp; Repair</button><button type="button" class="chip" data-fill="service">Dryer Vent Installation &amp; Cleaning</button></div>
+<label for="city">What city are you in?</label>
+<input id="city" name="city" value="Vancouver">
+<div class="chips" id="city-chips"><button type="button" class="chip" data-fill="city">Vancouver</button><button type="button" class="chip" data-fill="city">Camas</button><button type="button" class="chip" data-fill="city">Battle Ground</button><button type="button" class="chip" data-fill="city">Ridgefield</button><button type="button" class="chip" data-fill="city">Washougal</button><button type="button" class="chip" data-fill="city">Clark County</button></div>
+<button type="button" id="check">Check</button>
+<p id="service-answer" class="answer" aria-live="polite">AC Repair <a class="source" href="https://narolhvac.com/">Source</a></p>
+<p id="city-answer" class="answer" aria-live="polite">Same-day service across Vancouver, from Hazel Dell to Cascade Park. <a class="source" href="https://narolhvac.com/service-areas/">Source</a></p>
+<noscript><p>Ask NAROL: (360) 721-0802</p></noscript>
+<script>
+const checker = {"services": ["Mini-Split Installation", "Furnace Installation", "AC Repair", "Heat Pump Installation & Repair", "Ductwork", "HVAC Maintenance", "Thermostat Installation & Repair", "Kitchen Hood Installation", "Bathroom & Laundry Vents", "Exhaust Fan Installation & Repair", "Dryer Vent Installation & Cleaning"], "cities": ["Vancouver", "Camas", "Battle Ground", "Ridgefield", "Washougal", "Clark County"], "quotes": ["Same-day service across Vancouver, from Hazel Dell to Cascade Park.", "Heating and cooling service for Camas homes.", "HVAC service for Battle Ground homes, including the more rural properties out toward Yacolt and Lewisville.", "Ridgefield is one of the fastest-growing parts of Clark County.", "Heating and cooling for Washougal homes, including the riverfront and the hillside neighborhoods.", "We serve homes and small commercial properties across five primary cities and the surrounding Clark County area."], "ask": "Ask NAROL: (360) 721-0802", "serviceSource": "https://narolhvac.com/", "citySource": "https://narolhvac.com/service-areas/", "cityQuote": "We serve homes and small commercial properties across five primary cities and the surrounding Clark County area."};
+function norm(value) { return value.toLowerCase().replace(/&/g, " and ").replace(/\s+/g, " ").trim(); }
+function matchItem(list, query) {
+  const needle = norm(query);
+  if (!needle) return "";
+  return list.find((item) => norm(item) === needle) || "";
+}
+function showAnswer(id, text, source) {
+  const root = document.getElementById(id);
+  root.replaceChildren();
+  root.append(document.createTextNode(text));
+  if (source && text !== checker.ask) {
+    const link = document.createElement("a");
+    link.className = "source";
+    link.href = source;
+    link.textContent = "Source";
+    root.append(" ", link);
+  }
+}
+function runCheck() {
+  const service = matchItem(checker.services, document.getElementById("service").value);
+  const city = matchItem(checker.cities, document.getElementById("city").value);
+  showAnswer("service-answer", service || checker.ask, checker.serviceSource);
+  if (!checker.cities.length) {
+    showAnswer("city-answer", "The website does not state a service area. " + checker.ask, "");
+  } else if (!city) {
+    showAnswer("city-answer", checker.ask, "");
+  } else {
+    const index = checker.cities.indexOf(city);
+    const quote = (checker.quotes && checker.quotes[index]) || checker.cityQuote || city;
+    showAnswer("city-answer", quote, checker.citySource);
+  }
+}
+document.getElementById("check").addEventListener("click", runCheck);
+["service","city"].forEach((id) => {
+  document.getElementById(id).addEventListener("keydown", (event) => {
+    if (event.key === "Enter") runCheck();
+  });
+});
+document.querySelectorAll("[data-fill]").forEach((chip) => {
+  chip.addEventListener("click", () => {
+    document.getElementById(chip.dataset.fill).value = chip.textContent;
+    runCheck();
+  });
+});
+</script>
+<p><a href="index.html">Back to the gift page</a></p>
+<footer><p><a href="mailto:hello@alxo.city">Made by Good Neighbor Couv · free demo</a></p></footer>
+</div>
+</body>
+</html>

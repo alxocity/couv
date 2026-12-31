@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex, nofollow">
+<title>NAROL Heating &amp; Cooling Job board</title>
+<link rel="stylesheet" href="../../themes/default.css">
+<link rel="stylesheet" href="../../themes/narol.css">
+</head>
+<body>
+<div class="wrap">
+<p class="badge">Example data</p>
+<h1>Job board</h1>
+<p>Example requests grouped by New, Scheduled, and Done.</p>
+<div class="board" id="board"><section class="column"><h2>New</h2><article class="card job"><h3>Example request 1</h3><p>Alex Sample</p><p>360-555-0101</p></article><article class="card job"><h3>Example request 4</h3><p>Casey Sample</p><p>360-555-0104</p></article></section><section class="column"><h2>Scheduled</h2><article class="card job"><h3>Example request 2</h3><p>Jordan Sample</p><p>360-555-0102</p></article></section><section class="column"><h2>Done</h2><article class="card job"><h3>Example request 3</h3><p>Riley Sample</p><p>360-555-0103</p></article></section></div>
+<script>
+const sample = {"note": "Example data. Not a real shop record.", "items": [{"job": "Example request 1", "status": "New", "contact": "Alex Sample", "phone": "360-555-0101", "email": "alex@example.com"}, {"job": "Example request 4", "status": "New", "contact": "Casey Sample", "phone": "360-555-0104", "email": "casey@example.com"}, {"job": "Example request 2", "status": "Scheduled", "contact": "Jordan Sample", "phone": "360-555-0102", "email": "jordan@example.com"}, {"job": "Example request 3", "status": "Done", "contact": "Riley Sample", "phone": "360-555-0103", "email": "riley@example.com"}]};
+function show(data) {
+  const root = document.getElementById("board");
+  root.replaceChildren();
+  ["New","Scheduled","Done"].forEach((status) => {
+    const column = document.createElement("section");
+    column.className = "column";
+    const heading = document.createElement("h2");
+    heading.textContent = status;
+    column.appendChild(heading);
+    (data.items || []).filter((item) => (item.status || "New") === status).forEach((item) => {
+      const card = document.createElement("article");
+      card.className = "card job";
+      const title = document.createElement("h3");
+      title.textContent = item.job || item.label || "Example row";
+      const contact = document.createElement("p");
+      contact.textContent = item.contact || "";
+      const phone = document.createElement("p");
+      phone.textContent = item.phone || "";
+      card.append(title, contact, phone);
+      column.appendChild(card);
+    });
+    root.appendChild(column);
+  });
+}
+show(sample);
+</script>
+<p><a href="../try.html">Back to example data</a></p>
+<footer><p><a href="mailto:hello@alxo.city">Made by Good Neighbor Couv · free demo</a></p></footer>
+</div>
+</body>
+</html>

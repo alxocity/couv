@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex, nofollow">
+<title>NAROL Heating &amp; Cooling Estimate builder</title>
+<link rel="stylesheet" href="../../themes/default.css">
+<link rel="stylesheet" href="../../themes/narol.css">
+</head>
+<body>
+<div class="wrap">
+<p class="badge">Example data</p>
+<h1>Estimate builder</h1>
+<p>Pick example line items. The total updates on this page. Nothing is sent.</p>
+<div id="lines"><label class="line"><input type="checkbox" data-low="89" data-high="149" checked> <span>Example furnace tune-up</span> <em>$89–$149</em></label><label class="line"><input type="checkbox" data-low="79" data-high="129"> <span>Example AC diagnostic</span> <em>$79–$129</em></label><label class="line"><input type="checkbox" data-low="39" data-high="69"> <span>Example filter visit</span> <em>$39–$69</em></label></div>
+<p class="total" id="total" aria-live="polite">Example total $89–$149</p>
+<button type="button" id="print-estimate">Print this estimate</button>
+<div class="card print-sheet" id="print-sheet"><h2>Example estimate</h2><p id="print-lines">Example furnace tune-up</p><p id="print-total">$89–$149</p></div>
+<script>
+const sample = {"note": "Example data. Not a real shop record.", "items": [{"service": "Example furnace tune-up", "low": "89", "high": "149", "unit": "USD"}, {"service": "Example AC diagnostic", "low": "79", "high": "129", "unit": "USD"}, {"service": "Example filter visit", "low": "39", "high": "69", "unit": "USD"}]};
+function money(low, high) { return "$" + low + "–$" + high; }
+function refresh() {
+  let low = 0, high = 0;
+  const names = [];
+  document.querySelectorAll("#lines input").forEach((box) => {
+    if (!box.checked) return;
+    low += Number(box.dataset.low || 0);
+    high += Number(box.dataset.high || 0);
+    names.push(box.parentElement.querySelector("span").textContent);
+  });
+  document.getElementById("total").textContent = "Example total " + money(low, high);
+  document.getElementById("print-lines").textContent = names.join(", ") || "No line items selected";
+  document.getElementById("print-total").textContent = money(low, high);
+}
+function show(data) {
+  const root = document.getElementById("lines");
+  root.replaceChildren();
+  (data.items || []).forEach((item, index) => {
+    const label = document.createElement("label");
+    label.className = "line";
+    const box = document.createElement("input");
+    box.type = "checkbox";
+    box.dataset.low = item.low || "0";
+    box.dataset.high = item.high || "0";
+    box.checked = index === 0;
+    box.addEventListener("change", refresh);
+    const name = document.createElement("span");
+    name.textContent = item.service || item.label || "Example row";
+    const price = document.createElement("em");
+    price.textContent = money(item.low || 0, item.high || 0);
+    label.append(box, name, price);
+    root.appendChild(label);
+  });
+  refresh();
+}
+show(sample);
+document.getElementById("print-estimate").addEventListener("click", () => window.print());
+</script>
+<p><a href="../try.html">Back to example data</a></p>
+<footer><p><a href="mailto:hello@alxo.city">Made by Good Neighbor Couv · free demo</a></p></footer>
+</div>
+</body>
+</html>

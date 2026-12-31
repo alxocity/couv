@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex, nofollow">
+<title>NAROL Heating &amp; Cooling Booking request</title>
+<link rel="stylesheet" href="../../themes/default.css">
+<link rel="stylesheet" href="../../themes/narol.css">
+</head>
+<body>
+<div class="wrap">
+<p class="badge">Example data</p>
+<h1>Booking request</h1>
+<p>Tap an open time. Taken times stay on the calendar so the week looks like a real shop day.</p>
+<div class="week" id="week"><section class="day"><h2>Monday</h2><button type="button" class="slot taken" data-day="Monday" data-time="9:00 AM" disabled><strong>9:00 AM</strong><span>Taken</span></button><button type="button" class="slot open selected" data-day="Monday" data-time="1:00 PM"><strong>1:00 PM</strong><span>Open</span></button></section><section class="day"><h2>Tuesday</h2><button type="button" class="slot open" data-day="Tuesday" data-time="9:00 AM"><strong>9:00 AM</strong><span>Open</span></button><button type="button" class="slot taken" data-day="Tuesday" data-time="1:00 PM" disabled><strong>1:00 PM</strong><span>Taken</span></button></section><section class="day"><h2>Wednesday</h2><button type="button" class="slot open" data-day="Wednesday" data-time="10:30 AM"><strong>10:30 AM</strong><span>Open</span></button><button type="button" class="slot open" data-day="Wednesday" data-time="2:00 PM"><strong>2:00 PM</strong><span>Open</span></button></section><section class="day"><h2>Thursday</h2><button type="button" class="slot taken" data-day="Thursday" data-time="10:30 AM" disabled><strong>10:30 AM</strong><span>Taken</span></button><button type="button" class="slot open" data-day="Thursday" data-time="3:00 PM"><strong>3:00 PM</strong><span>Open</span></button></section><section class="day"><h2>Friday</h2><button type="button" class="slot open" data-day="Friday" data-time="9:00 AM"><strong>9:00 AM</strong><span>Open</span></button><button type="button" class="slot open" data-day="Friday" data-time="1:00 PM"><strong>1:00 PM</strong><span>Open</span></button></section></div>
+<div class="card" id="summary"><h2>Request summary</h2><p id="summary-text" aria-live="polite">Monday at 1:00 PM · Example customer Alex Sample · 360-555-0101</p><button type="button" id="confirm">Show the customer confirmation</button></div>
+<div class="card" id="confirm-card" hidden><h2>This is what your customer would see</h2><p id="confirm-text" aria-live="polite">Your request is ready. The shop would call to confirm. Nothing was sent.</p></div>
+<script>
+const sample = {"note": "Example data. Not a real shop record.", "items": [{"day": "Monday", "time": "9:00 AM", "status": "taken", "slot": "Example morning visit", "street": "14 Sample Lane"}, {"day": "Monday", "time": "1:00 PM", "status": "open", "slot": "Open", "street": ""}, {"day": "Tuesday", "time": "9:00 AM", "status": "open", "slot": "Open", "street": ""}, {"day": "Tuesday", "time": "1:00 PM", "status": "taken", "slot": "Example afternoon visit", "street": "22 Placeholder Court"}, {"day": "Wednesday", "time": "10:30 AM", "status": "open", "slot": "Open", "street": ""}, {"day": "Wednesday", "time": "2:00 PM", "status": "open", "slot": "Open", "street": ""}, {"day": "Thursday", "time": "10:30 AM", "status": "taken", "slot": "Example maintenance visit", "street": "8 Fiction Street"}, {"day": "Thursday", "time": "3:00 PM", "status": "open", "slot": "Open", "street": ""}, {"day": "Friday", "time": "9:00 AM", "status": "open", "slot": "Open", "street": ""}, {"day": "Friday", "time": "1:00 PM", "status": "open", "slot": "Open", "street": ""}]};
+const customer = {name: "Alex Sample", phone: "360-555-0101"};
+let chosen = null;
+function render(data) {
+  const days = ["Monday","Tuesday","Wednesday","Thursday","Friday"];
+  const root = document.getElementById("week");
+  root.replaceChildren();
+  days.forEach((day) => {
+    const section = document.createElement("section");
+    section.className = "day";
+    const heading = document.createElement("h2");
+    heading.textContent = day;
+    section.appendChild(heading);
+    (data.items || []).filter((item) => item.day === day).forEach((item) => {
+      const button = document.createElement("button");
+      const taken = item.status === "taken" || (!item.status && item.street);
+      button.type = "button";
+      button.className = taken ? "slot taken" : "slot open";
+      button.disabled = Boolean(taken);
+      button.dataset.day = item.day || "";
+      button.dataset.time = item.time || item.label || "";
+      const time = document.createElement("strong");
+      time.textContent = item.time || item.label || "Example row";
+      const state = document.createElement("span");
+      state.textContent = taken ? "Taken" : "Open";
+      button.append(time, state);
+      if (!taken) button.addEventListener("click", () => selectSlot(item, button));
+      section.appendChild(button);
+    });
+    root.appendChild(section);
+  });
+}
+function selectSlot(item, button) {
+  chosen = item;
+  document.querySelectorAll(".slot.open").forEach((slot) => slot.classList.remove("selected"));
+  if (button) button.classList.add("selected");
+  document.getElementById("summary-text").textContent = item.day + " at " + item.time + " · Example customer " + customer.name + " · " + customer.phone;
+  document.getElementById("confirm-card").hidden = true;
+}
+document.getElementById("confirm").addEventListener("click", () => {
+  if (!chosen) return;
+  document.getElementById("confirm-text").textContent = "Thanks, " + customer.name + ". " + chosen.day + " at " + chosen.time + " is requested. The shop would call " + customer.phone + " to confirm. Nothing was sent.";
+  document.getElementById("confirm-card").hidden = false;
+});
+render(sample);
+const firstOpen = [...document.querySelectorAll(".slot.open")][0];
+if (firstOpen) firstOpen.click();
+</script>
+<p><a href="../try.html">Back to example data</a></p>
+<footer><p><a href="mailto:hello@alxo.city">Made by Good Neighbor Couv · free demo</a></p></footer>
+</div>
+</body>
+</html>

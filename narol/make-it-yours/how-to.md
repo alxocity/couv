@@ -16,6 +16,16 @@ Do not paste customer names, contact info, or private details into the chat tool
 
 The kit is yours to keep and change. If you later want someone to keep the notes current, or to help with replies you still approve yourself, that is optional.
 
+## Swap in your own demo data
+
+The booking, job board, and estimate screens stay view-only. They show the shared example rows. To plan a copy with your own shop, download a blank sheet and fill in the fields listed with it.
+
+Booking: to use your own info, fill in these fields: the day, the time, whether that time is open or taken, a short visit name, and the street when a time is already taken. Use `booking-template.csv` and `booking-fields.md`.
+
+Job board: to use your own info, fill in these fields: the job name, the column (New, Scheduled, or Done), the customer name, the phone, and the email. Use `jobs-template.csv` and `jobs-fields.md`.
+
+Estimate builder: to use your own info, fill in these fields: the service name, the low price, the high price, and the price unit. Use `estimate-template.csv` and `estimate-fields.md`.
+
 Good Neighbor Couv
 A free gift for your shop.
 hello@alxo.city

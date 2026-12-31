@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex, nofollow">
+<title>NAROL Heating &amp; Cooling open now</title>
+<link rel="stylesheet" href="../themes/default.css">
+<link rel="stylesheet" href="../themes/narol.css">
+</head>
+<body>
+<div class="wrap">
+<h1>Open now?</h1>
+<p id="open-status" aria-live="polite">Hours are listed below.</p>
+<table class="hours"><thead><tr><th>Days</th><th>Hours</th></tr></thead><tbody>
+<tr><th>Mon-Fri</th><td>Mon-Fri: 7:00 AM - 6:00 PM</td></tr>
+<tr><th>Saturday</th><td>Saturday: 8:00 AM - 4:00 PM</td></tr>
+<tr><th>Sunday</th><td>Sunday: Closed</td></tr>
+</tbody></table>
+<script>
+const hoursData = {"timezone": "America/Los_Angeles", "hours": [{"days": "Mon-Fri", "label": "Mon-Fri: 7:00 AM - 6:00 PM", "open": "07:00", "close": "18:00"}, {"days": "Saturday", "label": "Saturday: 8:00 AM - 4:00 PM", "open": "08:00", "close": "16:00"}, {"days": "Sunday", "label": "Sunday: Closed", "open": "", "close": ""}]};
+const DAY_NAMES = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const SHORT_TO_LONG = {Sun:"Sunday",Mon:"Monday",Tue:"Tuesday",Wed:"Wednesday",Thu:"Thursday",Fri:"Friday",Sat:"Saturday"};
+function shopNow(timeZone, when) {
+  const parts = new Intl.DateTimeFormat("en-US", {timeZone, weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23"}).formatToParts(when || new Date());
+  const got = Object.fromEntries(parts.map((part) => [part.type, part.value]));
+  const weekday = SHORT_TO_LONG[got.weekday] || got.weekday;
+  let hour = Number(got.hour);
+  if (hour === 24) hour = 0;
+  return {weekday, dayIndex: DAY_NAMES.indexOf(weekday), minutes: hour * 60 + Number(got.minute)};
+}
+function minutes(value) {
+  if (!value) return null;
+  const bits = value.split(":");
+  return Number(bits[0]) * 60 + Number(bits[1]);
+}
+function rowFor(dayName) {
+  const short = Object.keys(SHORT_TO_LONG).find((key) => SHORT_TO_LONG[key] === dayName);
+  return hoursData.hours.find((item) => item.days === dayName || item.days === short || (item.days === "Mon-Fri" && ["Monday","Tuesday","Wednesday","Thursday","Friday"].includes(dayName)));
+}
+function span(row) {
+  if (!row || !row.open || !row.close) return null;
+  return {open: minutes(row.open), close: minutes(row.close)};
+}
+function openAt(dayIndex, mins) {
+  const today = span(rowFor(DAY_NAMES[dayIndex]));
+  if (today) {
+    if (today.close > today.open && mins >= today.open && mins < today.close) return true;
+    if (today.close < today.open && mins >= today.open) return true;
+  }
+  const yesterday = span(rowFor(DAY_NAMES[(dayIndex + 6) % 7]));
+  if (yesterday && yesterday.close < yesterday.open && mins < yesterday.close) return true;
+  return false;
+}
+function clock(value) {
+  const bits = value.split(":");
+  let hour = Number(bits[0]);
+  const suffix = hour >= 12 ? "PM" : "AM";
+  hour = hour % 12 || 12;
+  return hour + ":" + bits[1] + " " + suffix;
+}
+function statusText(when) {
+  const now = shopNow(hoursData.timezone, when);
+  if (openAt(now.dayIndex, now.minutes)) return "Open";
+  const todayRow = rowFor(now.weekday);
+  const today = span(todayRow);
+  if (today && now.minutes < today.open) return "Opens " + now.weekday + " at " + clock(todayRow.open);
+  for (let step = 1; step <= 7; step++) {
+    const day = DAY_NAMES[(now.dayIndex + step) % 7];
+    const row = rowFor(day);
+    if (row && row.open) return "Closed. Opens " + day + " at " + clock(row.open);
+  }
+  return "Closed";
+}
+document.getElementById("open-status").textContent = statusText();
+</script>
+<p><a href="index.html">Back to the gift page</a></p>
+<footer><p><a href="mailto:hello@alxo.city">Made by Good Neighbor Couv · free demo</a></p></footer>
+</div>
+</body>
+</html>
