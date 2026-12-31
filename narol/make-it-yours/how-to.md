@@ -68,6 +68,10 @@ Copy `embed-local-business.html` into the shop site. WordPress, Wix, Squarespace
 
 Before you paste `embed-local-business.html`, fill in the blank street address or delete that line.
 
+## Shop knowledge defaults
+
+`knowledge.md` stays the filled shop file. `knowledge-template.md` is the blank outline, with each empty section marked. `ground-rules.md` is the shared rule for every helper. `hvac-questions.md` lists common questions and does not answer them. `helper-tests.md` lists questions that should stay inside the shop file or hand off.
+
 Good Neighbor Couv
 A free AI starter kit for your shop.
 hello@alxo.city
