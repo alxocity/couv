@@ -12,7 +12,7 @@
 <body>
 <div class="wrap">
 <p class="badge">Example data</p>
-<h1>Booking request</h1>
+<h1><svg class="icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M2.2 2.2h5v5h-5zm6.6 0h5v5h-5zM2.2 8.8h5v5h-5zm6.6 0h5v5h-5z"/></svg>Booking request</h1>
 <p>Tap an open time. Taken times stay on the calendar so the week looks like a real shop day.</p>
 <div class="week" id="week"><section class="day"><h2>Monday</h2><button type="button" class="slot taken" data-day="Monday" data-time="9:00 AM" disabled><strong>9:00 AM</strong><span>Taken</span></button><button type="button" class="slot open selected" data-day="Monday" data-time="1:00 PM"><strong>1:00 PM</strong><span>Open</span></button></section><section class="day"><h2>Tuesday</h2><button type="button" class="slot open" data-day="Tuesday" data-time="9:00 AM"><strong>9:00 AM</strong><span>Open</span></button><button type="button" class="slot taken" data-day="Tuesday" data-time="1:00 PM" disabled><strong>1:00 PM</strong><span>Taken</span></button></section><section class="day"><h2>Wednesday</h2><button type="button" class="slot open" data-day="Wednesday" data-time="10:30 AM"><strong>10:30 AM</strong><span>Open</span></button><button type="button" class="slot open" data-day="Wednesday" data-time="2:00 PM"><strong>2:00 PM</strong><span>Open</span></button></section><section class="day"><h2>Thursday</h2><button type="button" class="slot taken" data-day="Thursday" data-time="10:30 AM" disabled><strong>10:30 AM</strong><span>Taken</span></button><button type="button" class="slot open" data-day="Thursday" data-time="3:00 PM"><strong>3:00 PM</strong><span>Open</span></button></section><section class="day"><h2>Friday</h2><button type="button" class="slot open" data-day="Friday" data-time="9:00 AM"><strong>9:00 AM</strong><span>Open</span></button><button type="button" class="slot open" data-day="Friday" data-time="1:00 PM"><strong>1:00 PM</strong><span>Open</span></button></section></div>
 <div class="card" id="summary"><h2>Request summary</h2><p id="summary-text" aria-live="polite">Monday at 1:00 PM · Example customer Alex Sample · 360-555-0101</p><button type="button" id="confirm">Show the customer confirmation</button></div>
@@ -67,7 +67,7 @@ const firstOpen = [...document.querySelectorAll(".slot.open")][0];
 if (firstOpen) firstOpen.click();
 </script>
 <p><a href="../try.html">Back to example data</a></p>
-<footer><p><a href="mailto:hello@alxo.city">Made by Good Neighbor Couv · free demo</a></p></footer>
+<footer><p><a href="/">Made by Good Neighbor Couv · free demo</a></p><p><a href="mailto:hello@alxo.city">hello@alxo.city</a></p></footer>
 </div>
 </body>
 </html>

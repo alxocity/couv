@@ -11,7 +11,7 @@
 </head>
 <body>
 <div class="wrap">
-<h1>Make it yours</h1>
+<h1><svg class="icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 2.2h7.2L13 5v8.8H3zm6.6.9v2.4H12zM5 7.2h6v1.2H5zm0 2.4h6v1.2H5z"/></svg>Make it yours</h1>
 <ul class="links"><li><a href="knowledge.md" download>Download your shop file (knowledge.md)</a></li></ul>
 <div class="card">
 <p>This kit is a set of notes and a starter prompt you can paste into a chat tool. Nothing here runs on its own, and nothing is sent for you.</p>
@@ -32,13 +32,107 @@
 <p>The kit is yours to keep and change. If you later want someone to keep the notes current, or to help with replies you still approve yourself, that is optional.</p>
 </article>
 <article class="faq-item">
+<h2>Use it with your site</h2>
+<p>This kit is an AI starter kit built from your own website. The Open now, Service checker, and Suggested FAQ pieces can go on your site. The example-data screens are showpieces. They are not meant to be embedded.</p>
+</article>
+<article class="faq-item">
+<h2>Put a kit piece on your site</h2>
+<p>Each snippet below works on its own. Copy the file into the page. There is no remote script and no tracking.</p>
+<p>Open now: <a href="embed-open-now.html" download><code>embed-open-now.html</code></a>. Before: your page lists the posted schedule. After: the same schedule also says whether the shop is available right now.</p>
+<p>Service checker: <a href="embed-service-checker.html" download><code>embed-service-checker.html</code></a>. Before: a visitor has to read the service list. After: they can type a service and a city and see whether both are listed on your site.</p>
+<p>Suggested FAQ: <a href="embed-faq.html" download><code>embed-faq.html</code></a>. Before: the questions sit only in this kit. After: the same questions and answers appear on your page.</p>
+<p>WordPress: add a Custom HTML block, paste the snippet, and update the page.</p>
+<p>Wix: add Embed code, paste the snippet, and publish.</p>
+<p>Squarespace: add a Code block, paste the snippet, and save.</p>
+<p>GoDaddy: add an HTML section, paste the snippet, and publish.</p>
+<p>Custom site, including Astro: send the snippet file to your web person and ask them to paste it into the page.</p>
+</article>
+<article class="faq-item">
+<label for="embed-open-now.html">Copy embed-open-now.html</label>
+<textarea id="embed-open-now.html" class="codebox" readonly rows="8">&lt;div class=&quot;gnc-open&quot;&gt;
+&lt;style&gt;.gnc-open{font:16px/1.45 system-ui,sans-serif}&lt;/style&gt;
+&lt;p class=&quot;gnc-open-status&quot; aria-live=&quot;polite&quot;&gt;Hours are listed on this page.&lt;/p&gt;
+&lt;script&gt;
+(function(){
+  const root=document.currentScript.parentElement;
+  const gncHours = {&quot;timezone&quot;: &quot;America/Los_Angeles&quot;, &quot;hours&quot;: [{&quot;days&quot;: &quot;Mon-Fri&quot;, &quot;label&quot;: &quot;Mon-Fri: 7:00 AM - 6:00 PM&quot;, &quot;open&quot;: &quot;07:00&quot;, &quot;close&quot;: &quot;18:00&quot;}, {&quot;days&quot;: &quot;Saturday&quot;, &quot;label&quot;: &quot;Saturday: 8:00 AM - 4:00 PM&quot;, &quot;open&quot;: &quot;08:00&quot;, &quot;close&quot;: &quot;16:00&quot;}, {&quot;days&quot;: &quot;Sunday&quot;, &quot;label&quot;: &quot;Sunday: Closed&quot;, &quot;open&quot;: &quot;&quot;, &quot;close&quot;: &quot;&quot;}]};
+  function gncStatus(){
+    const parts = new Intl.DateTimeFormat(&#x27;en-US&#x27;,{timeZone:gncHours.timezone,weekday:&#x27;short&#x27;,hour:&#x27;2-digit&#x27;,minute:&#x27;2-digit&#x27;,hourCycle:&#x27;h23&#x27;}).formatToParts(new Date());
+    const got = Object.fromEntries(parts.map((part)=&gt;[part.type,part.value]));
+    const names={Sun:&#x27;Sunday&#x27;,Mon:&#x27;Monday&#x27;,Tue:&#x27;Tuesday&#x27;,Wed:&#x27;Wednesday&#x27;,Thu:&#x27;Thursday&#x27;,Fri:&#x27;Friday&#x27;,Sat:&#x27;Saturday&#x27;};
+    const day=names[got.weekday]||got.weekday;
+    const mins=Number(got.hour)*60+Number(got.minute);
+    const row=gncHours.hours.find((item)=&gt;item.days===day||(item.days===&#x27;Mon-Fri&#x27;&amp;&amp;[&#x27;Monday&#x27;,&#x27;Tuesday&#x27;,&#x27;Wednesday&#x27;,&#x27;Thursday&#x27;,&#x27;Friday&#x27;].includes(day)));
+    const toMin=(value)=&gt;{const bits=value.split(&#x27;:&#x27;);return Number(bits[0])*60+Number(bits[1]);};
+    const node=root.querySelector(&#x27;.gnc-open-status&#x27;);
+    if(row&amp;&amp;row.open&amp;&amp;mins&gt;=toMin(row.open)&amp;&amp;mins&lt;toMin(row.close)) node.textContent=&#x27;Open&#x27;;
+    else node.textContent=&#x27;Closed&#x27;;
+  }
+  gncStatus();
+})();
+&lt;/script&gt;
+&lt;/div&gt;
+</textarea>
+<label for="embed-service-checker.html">Copy embed-service-checker.html</label>
+<textarea id="embed-service-checker.html" class="codebox" readonly rows="8">&lt;div class=&quot;gnc-check&quot;&gt;
+&lt;style&gt;.gnc-check{font:16px/1.45 system-ui,sans-serif} .gnc-check label,.gnc-check input,.gnc-check button{font:inherit;display:block} .gnc-check input,.gnc-check button{margin:.35rem 0 .7rem}&lt;/style&gt;
+&lt;label&gt;What do you need help with? &lt;input class=&quot;gnc-service&quot;&gt;&lt;/label&gt;
+&lt;label&gt;What city are you in? &lt;input class=&quot;gnc-city&quot;&gt;&lt;/label&gt;
+&lt;button type=&quot;button&quot; class=&quot;gnc-check-button&quot;&gt;Check&lt;/button&gt;
+&lt;p class=&quot;gnc-check-answer&quot; aria-live=&quot;polite&quot;&gt;&lt;/p&gt;
+&lt;script&gt;
+(function(){
+  const root=document.currentScript.parentElement;
+  const gncServices=[&quot;Mini-Split Installation&quot;, &quot;Furnace Installation&quot;, &quot;AC Repair&quot;, &quot;Heat Pump Installation &amp; Repair&quot;, &quot;Ductwork&quot;, &quot;HVAC Maintenance&quot;, &quot;Thermostat Installation &amp; Repair&quot;, &quot;Kitchen Hood Installation&quot;, &quot;Bathroom &amp; Laundry Vents&quot;, &quot;Exhaust Fan Installation &amp; Repair&quot;, &quot;Dryer Vent Installation &amp; Cleaning&quot;];
+  const gncCities=[&quot;Vancouver&quot;, &quot;Camas&quot;, &quot;Battle Ground&quot;, &quot;Ridgefield&quot;, &quot;Washougal&quot;, &quot;Clark County&quot;];
+  function gncNorm(value){return value.toLowerCase().replace(/&amp;/g,&#x27; and &#x27;).replace(/\s+/g,&#x27; &#x27;).trim();}
+  function gncHas(list, query){const needle=gncNorm(query);return needle&amp;&amp;list.some((item)=&gt;gncNorm(item)===needle);}
+  function gncRun(){
+    const service=root.querySelector(&#x27;.gnc-service&#x27;).value;
+    const city=root.querySelector(&#x27;.gnc-city&#x27;).value;
+    const ask=&quot;Ask NAROL: (360) 721-0802&quot;;
+    const ok=gncHas(gncServices, service)&amp;&amp;(!gncCities.length||gncHas(gncCities, city));
+    root.querySelector(&#x27;.gnc-check-answer&#x27;).textContent=ok?&#x27;Yes. That is listed on the shop website.&#x27;:ask;
+  }
+  root.querySelector(&#x27;.gnc-check-button&#x27;).addEventListener(&#x27;click&#x27;, gncRun);
+  root.querySelectorAll(&#x27;.gnc-service,.gnc-city&#x27;).forEach((input)=&gt;input.addEventListener(&#x27;keydown&#x27;,(event)=&gt;{if(event.key===&#x27;Enter&#x27;) gncRun();}));
+})();
+&lt;/script&gt;
+&lt;/div&gt;
+</textarea>
+<label for="embed-faq.html">Copy embed-faq.html</label>
+<textarea id="embed-faq.html" class="codebox" readonly rows="8">&lt;div class=&quot;gnc-faq&quot;&gt;
+&lt;style&gt;.gnc-faq{font:16px/1.45 system-ui,sans-serif}&lt;/style&gt;
+&lt;h3&gt;1. What does this business do?&lt;/h3&gt;&lt;p&gt;Installation, repair, and maintenance for residential heating and cooling systems across Clark County.&lt;/p&gt;
+&lt;h3&gt;2. Where are you located?&lt;/h3&gt;&lt;p&gt;Locally owned heating and cooling for Clark County, WA.&lt;/p&gt;
+&lt;h3&gt;3. What are your hours?&lt;/h3&gt;&lt;p&gt;Mon-Fri: 7:00 AM - 6:00 PM. Saturday: 8:00 AM - 4:00 PM.&lt;/p&gt;
+&lt;h3&gt;4. How do I get in touch?&lt;/h3&gt;&lt;p&gt;Call (360) 721-0802.&lt;/p&gt;
+&lt;h3&gt;5. Do I need an appointment?&lt;/h3&gt;&lt;p&gt;Ask NAROL: (360) 721-0802&lt;/p&gt;
+&lt;h3&gt;6. What services do you offer?&lt;/h3&gt;&lt;p&gt;Installation, repair, and maintenance for residential heating and cooling systems across Clark County.&lt;/p&gt;
+&lt;h3&gt;7. Do you handle no-heat emergencies?&lt;/h3&gt;&lt;p&gt;We do our best to provide same-day service for emergency repairs during business hours. After-hours emergency service is available on a case-by-case basis.&lt;/p&gt;
+&lt;h3&gt;8. Do you offer emergency or same-day service?&lt;/h3&gt;&lt;p&gt;Same-day service when available.&lt;/p&gt;
+&lt;h3&gt;9. What area do you serve?&lt;/h3&gt;&lt;p&gt;We serve all of Clark County, Washington, including Vancouver, Camas, Battle Ground, Ridgefield, and Washougal.&lt;/p&gt;
+&lt;h3&gt;10. Do you offer a warranty or guarantee?&lt;/h3&gt;&lt;p&gt;All equipment comes with the manufacturer&amp;#x27;s warranty (typically 10 years on parts for major equipment when registered). On top of that, we provide a one-year labor warranty on our installation work.&lt;/p&gt;
+&lt;h3&gt;11. How long does a visit take?&lt;/h3&gt;&lt;p&gt;Most single-zone mini-split installs are done in one day. Full HVAC system replacements typically take one to two days.&lt;/p&gt;
+&lt;h3&gt;12. Do you offer financing or discounts?&lt;/h3&gt;&lt;p&gt;We offer financing on HVAC installations, with promotional rates available for qualified buyers.&lt;/p&gt;
+&lt;h3&gt;13. Are you licensed or insured?&lt;/h3&gt;&lt;p&gt;Licensed, bonded &amp;amp; insured. WA License CC NAROLHC750O3.&lt;/p&gt;
+&lt;h3&gt;14. Do you work on weekends?&lt;/h3&gt;&lt;p&gt;Saturday: 8:00 AM - 4:00 PM. Sunday: Closed.&lt;/p&gt;
+&lt;h3&gt;15. What if I still have a question?&lt;/h3&gt;&lt;p&gt;If you do not see your question here, give us a call.&lt;/p&gt;
+&lt;/div&gt;
+</textarea>
+<h2>Keep what your site already has</h2>
+<p>If your site already has an FAQ, an opening-time widget, or a service list, keep yours. Take only what is missing from this kit.</p>
+<p>This kit was built from your website. When the site changes, refresh <a href="knowledge.md"><code>knowledge.md</code></a> from the new site text, then paste that file into the chat prompt again.</p>
+<p>Example: your site already answers the appointment question. Keep that answer on your site. If the kit adds a city your service list does not name, add only that missing city to <a href="knowledge.md"><code>knowledge.md</code></a>.</p>
+</article>
+<article class="faq-item">
 <h2>Swap in your own demo data</h2>
 <p>The booking, job board, and estimate screens stay view-only. They show the shared example rows. To plan a copy with your own shop, download a blank sheet and fill in the fields listed with it.</p>
 <p>Booking: to use your own info, fill in these fields: the day, the time, whether that time is open or taken, a short visit name, and the street when a time is already taken. Use <a href="booking-template.csv" download><code>booking-template.csv</code></a> and <a href="booking-fields.md"><code>booking-fields.md</code></a>.</p>
 <p>Job board: to use your own info, fill in these fields: the job name, the column (New, Scheduled, or Done), the customer name, the phone, and the email. Use <a href="jobs-template.csv" download><code>jobs-template.csv</code></a> and <a href="jobs-fields.md"><code>jobs-fields.md</code></a>.</p>
 <p>Estimate builder: to use your own info, fill in these fields: the service name, the low price, the high price, and the price unit. Use <a href="estimate-template.csv" download><code>estimate-template.csv</code></a> and <a href="estimate-fields.md"><code>estimate-fields.md</code></a>.</p>
 </article>
-<footer><p><a href="mailto:hello@alxo.city">Made by Good Neighbor Couv · free demo</a></p></footer>
+<footer><p><a href="/">Made by Good Neighbor Couv · free demo</a></p><p><a href="mailto:hello@alxo.city">hello@alxo.city</a></p></footer>
 </div>
 </body>
 </html>

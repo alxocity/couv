@@ -54,6 +54,23 @@ h2 {
   font-weight: 650;
 }
 .lede { margin: 0 0 1.25rem; font-size: 1.125rem; }
+.hero {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 0 1.25rem;
+  border: 0;
+  border-radius: 1rem;
+  background: var(--card);
+  box-shadow: 0 10px 28px color-mix(in srgb, var(--ink) 12%, transparent);
+}
+.icon { width: 1.05rem; height: 1.05rem; flex: none; vertical-align: -0.15em; }
+h1 .icon { width: 1.15rem; height: 1.15rem; margin-right: .4rem; }
+.points { list-style: none; margin: 0 0 1rem; padding: 0; }
+.points li { display: flex; gap: .55rem; align-items: flex-start; margin: .45rem 0; }
+.points .icon { margin-top: .28rem; color: var(--accent-ink); }
+.modules strong { display: flex; align-items: center; gap: .4rem; }
+.modules .icon { color: var(--accent-ink); }
 .card, .faq-item, .links a { background: var(--card); border: 1px solid var(--line); border-radius: .75rem; }
 .card { padding: 1rem 1.05rem 1.05rem; margin: 0 0 1rem; }
 .card p { margin: .2rem 0; }
@@ -111,6 +128,7 @@ button { margin-top: .8rem; padding: .6rem .9rem; border: 0; border-radius: .5re
 .line input { width: auto; }
 .line em { font-style: normal; color: var(--muted); }
 .total { font-size: 1.2rem; font-weight: 800; }
+.codebox { width: 100%; min-height: 8rem; margin: .35rem 0 1rem; padding: .7rem; border: 1px solid var(--line-strong); border-radius: .5rem; background: var(--card); color: var(--ink); font: .85rem/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 @media (min-width: 40rem) {
   .wrap { width: min(40rem, calc(100% - 3rem)); padding-top: 3.5rem; }
 }

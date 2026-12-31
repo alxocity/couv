@@ -1,0 +1,23 @@
+<div class="gnc-open">
+<style>.gnc-open{font:16px/1.45 system-ui,sans-serif}</style>
+<p class="gnc-open-status" aria-live="polite">Hours are listed on this page.</p>
+<script>
+(function(){
+  const root=document.currentScript.parentElement;
+  const gncHours = {"timezone": "America/Los_Angeles", "hours": [{"days": "Mon-Fri", "label": "Mon-Fri: 7:00 AM - 6:00 PM", "open": "07:00", "close": "18:00"}, {"days": "Saturday", "label": "Saturday: 8:00 AM - 4:00 PM", "open": "08:00", "close": "16:00"}, {"days": "Sunday", "label": "Sunday: Closed", "open": "", "close": ""}]};
+  function gncStatus(){
+    const parts = new Intl.DateTimeFormat('en-US',{timeZone:gncHours.timezone,weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());
+    const got = Object.fromEntries(parts.map((part)=>[part.type,part.value]));
+    const names={Sun:'Sunday',Mon:'Monday',Tue:'Tuesday',Wed:'Wednesday',Thu:'Thursday',Fri:'Friday',Sat:'Saturday'};
+    const day=names[got.weekday]||got.weekday;
+    const mins=Number(got.hour)*60+Number(got.minute);
+    const row=gncHours.hours.find((item)=>item.days===day||(item.days==='Mon-Fri'&&['Monday','Tuesday','Wednesday','Thursday','Friday'].includes(day)));
+    const toMin=(value)=>{const bits=value.split(':');return Number(bits[0])*60+Number(bits[1]);};
+    const node=root.querySelector('.gnc-open-status');
+    if(row&&row.open&&mins>=toMin(row.open)&&mins<toMin(row.close)) node.textContent='Open';
+    else node.textContent='Closed';
+  }
+  gncStatus();
+})();
+</script>
+</div>

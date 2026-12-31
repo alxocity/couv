@@ -1,0 +1,25 @@
+<div class="gnc-check">
+<style>.gnc-check{font:16px/1.45 system-ui,sans-serif} .gnc-check label,.gnc-check input,.gnc-check button{font:inherit;display:block} .gnc-check input,.gnc-check button{margin:.35rem 0 .7rem}</style>
+<label>What do you need help with? <input class="gnc-service"></label>
+<label>What city are you in? <input class="gnc-city"></label>
+<button type="button" class="gnc-check-button">Check</button>
+<p class="gnc-check-answer" aria-live="polite"></p>
+<script>
+(function(){
+  const root=document.currentScript.parentElement;
+  const gncServices=["Mini-Split Installation", "Furnace Installation", "AC Repair", "Heat Pump Installation & Repair", "Ductwork", "HVAC Maintenance", "Thermostat Installation & Repair", "Kitchen Hood Installation", "Bathroom & Laundry Vents", "Exhaust Fan Installation & Repair", "Dryer Vent Installation & Cleaning"];
+  const gncCities=["Vancouver", "Camas", "Battle Ground", "Ridgefield", "Washougal", "Clark County"];
+  function gncNorm(value){return value.toLowerCase().replace(/&/g,' and ').replace(/\s+/g,' ').trim();}
+  function gncHas(list, query){const needle=gncNorm(query);return needle&&list.some((item)=>gncNorm(item)===needle);}
+  function gncRun(){
+    const service=root.querySelector('.gnc-service').value;
+    const city=root.querySelector('.gnc-city').value;
+    const ask="Ask NAROL: (360) 721-0802";
+    const ok=gncHas(gncServices, service)&&(!gncCities.length||gncHas(gncCities, city));
+    root.querySelector('.gnc-check-answer').textContent=ok?'Yes. That is listed on the shop website.':ask;
+  }
+  root.querySelector('.gnc-check-button').addEventListener('click', gncRun);
+  root.querySelectorAll('.gnc-service,.gnc-city').forEach((input)=>input.addEventListener('keydown',(event)=>{if(event.key==='Enter') gncRun();}));
+})();
+</script>
+</div>
