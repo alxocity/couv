@@ -120,6 +120,65 @@
 &lt;h3&gt;15. What if I still have a question?&lt;/h3&gt;&lt;p&gt;If you do not see your question here, give us a call.&lt;/p&gt;
 &lt;/div&gt;
 </textarea>
+<label for="embed-local-business.html">Copy embed-local-business.html</label>
+<textarea id="embed-local-business.html" class="codebox" readonly rows="8">&lt;!-- Street address is blank. Fill in streetAddress, or delete the streetAddress line, before pasting. --&gt;
+&lt;script type=&quot;application/ld+json&quot;&gt;
+{
+  &quot;@context&quot;: &quot;https://schema.org&quot;,
+  &quot;@type&quot;: &quot;HVACBusiness&quot;,
+  &quot;name&quot;: &quot;NAROL Heating &amp; Cooling LLC&quot;,
+  &quot;telephone&quot;: &quot;(360) 721-0802&quot;,
+  &quot;url&quot;: &quot;https://narolhvac.com/&quot;,
+  &quot;areaServed&quot;: [
+    &quot;Vancouver&quot;,
+    &quot;Camas&quot;,
+    &quot;Battle Ground&quot;,
+    &quot;Ridgefield&quot;,
+    &quot;Washougal&quot;,
+    &quot;Clark County&quot;
+  ],
+  &quot;knowsAbout&quot;: [
+    &quot;Mini-Split Installation&quot;,
+    &quot;Furnace Installation&quot;,
+    &quot;AC Repair&quot;,
+    &quot;Heat Pump Installation &amp; Repair&quot;,
+    &quot;Ductwork&quot;,
+    &quot;HVAC Maintenance&quot;,
+    &quot;Thermostat Installation &amp; Repair&quot;,
+    &quot;Kitchen Hood Installation&quot;,
+    &quot;Bathroom &amp; Laundry Vents&quot;,
+    &quot;Exhaust Fan Installation &amp; Repair&quot;,
+    &quot;Dryer Vent Installation &amp; Cleaning&quot;
+  ],
+  &quot;openingHoursSpecification&quot;: [
+    {
+      &quot;@type&quot;: &quot;OpeningHoursSpecification&quot;,
+      &quot;dayOfWeek&quot;: [
+        &quot;Monday&quot;,
+        &quot;Tuesday&quot;,
+        &quot;Wednesday&quot;,
+        &quot;Thursday&quot;,
+        &quot;Friday&quot;
+      ],
+      &quot;opens&quot;: &quot;07:00&quot;,
+      &quot;closes&quot;: &quot;18:00&quot;
+    },
+    {
+      &quot;@type&quot;: &quot;OpeningHoursSpecification&quot;,
+      &quot;dayOfWeek&quot;: &quot;Saturday&quot;,
+      &quot;opens&quot;: &quot;08:00&quot;,
+      &quot;closes&quot;: &quot;16:00&quot;
+    }
+  ],
+  &quot;address&quot;: {
+    &quot;@type&quot;: &quot;PostalAddress&quot;,
+    &quot;streetAddress&quot;: &quot;[blank: fill in the street address, or delete this line, before pasting]&quot;,
+    &quot;addressLocality&quot;: &quot;Vancouver&quot;,
+    &quot;addressRegion&quot;: &quot;WA&quot;
+  }
+}
+&lt;/script&gt;
+</textarea>
 <h2>Keep what your site already has</h2>
 <p>If your site already has an FAQ, an opening-time widget, or a service list, keep yours. Take only what is missing from this kit.</p>
 <p>This kit was built from your website. When the site changes, refresh <a href="knowledge.md"><code>knowledge.md</code></a> from the new site text, then paste that file into the chat prompt again.</p>
@@ -131,6 +190,13 @@
 <p>Booking: to use your own info, fill in these fields: the day, the time, whether that time is open or taken, a short visit name, and the street when a time is already taken. Use <a href="booking-template.csv" download><code>booking-template.csv</code></a> and <a href="booking-fields.md"><code>booking-fields.md</code></a>.</p>
 <p>Job board: to use your own info, fill in these fields: the job name, the column (New, Scheduled, or Done), the customer name, the phone, and the email. Use <a href="jobs-template.csv" download><code>jobs-template.csv</code></a> and <a href="jobs-fields.md"><code>jobs-fields.md</code></a>.</p>
 <p>Estimate builder: to use your own info, fill in these fields: the service name, the low price, the high price, and the price unit. Use <a href="estimate-template.csv" download><code>estimate-template.csv</code></a> and <a href="estimate-fields.md"><code>estimate-fields.md</code></a>.</p>
+</article>
+<article class="faq-item">
+<h2>Local SEO and AI summary</h2>
+<p>The local SEO checkup and the AI visibility note are built from the saved shop pages. Unknown details say confirm with owner.</p>
+<p>Copy <a href="embed-local-business.html" download><code>embed-local-business.html</code></a> into the shop site. WordPress, Wix, Squarespace, and GoDaddy can take it in the same HTML or code area used for the other snippets. For a custom site, send the file to your web person.</p>
+<p><a href="llms.txt" download><code>llms.txt</code></a> is a paste-in file for your own site, like the LocalBusiness snippet. Download it and put it at your site root if the site builder allows a plain text file. It is not published on this gift page. The AI visibility note is dated and is not a live check. Download <a href="ai-visibility.txt" download><code>ai-visibility.txt</code></a> if you want that note as plain text.</p>
+<p>Before you paste <a href="embed-local-business.html" download><code>embed-local-business.html</code></a>, fill in the blank street address or delete that line.</p>
 </article>
 <footer><p><a href="/">Made by Good Neighbor Couv · free demo</a></p><p><a href="mailto:hello@alxo.city">hello@alxo.city</a></p></footer>
 </div>

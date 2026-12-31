@@ -1,0 +1,16 @@
+AI visibility snapshot for 2026-12-31
+
+This file is a dated static note. It is not a live check.
+
+Method: this build did not query ChatGPT, Claude, Gemini, or any other assistant.
+No assistant was available to this build, and the published page makes no network call.
+The lines below are verified shop facts. Compare them with whatever an assistant says.
+If an assistant says something else, use these sourced lines. Anything not listed here is confirm with owner.
+
+Verified facts:
+- NAROL Heating & Cooling LLC
+- (360) 721-0802
+- Mon-Fri: 7:00 AM - 6:00 PM
+- Saturday: 8:00 AM - 4:00 PM
+- Sunday: Closed
+- We serve all of Clark County, Washington, including Vancouver, Camas, Battle Ground, Ridgefield, and Washougal.

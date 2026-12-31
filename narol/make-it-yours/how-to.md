@@ -58,6 +58,16 @@ Job board: to use your own info, fill in these fields: the job name, the column 
 
 Estimate builder: to use your own info, fill in these fields: the service name, the low price, the high price, and the price unit. Use `estimate-template.csv` and `estimate-fields.md`.
 
+## Local SEO and AI summary
+
+The local SEO checkup and the AI visibility note are built from the saved shop pages. Unknown details say confirm with owner.
+
+Copy `embed-local-business.html` into the shop site. WordPress, Wix, Squarespace, and GoDaddy can take it in the same HTML or code area used for the other snippets. For a custom site, send the file to your web person.
+
+`llms.txt` is a paste-in file for your own site, like the LocalBusiness snippet. Download it and put it at your site root if the site builder allows a plain text file. It is not published on this gift page. The AI visibility note is dated and is not a live check. Download `ai-visibility.txt` if you want that note as plain text.
+
+Before you paste `embed-local-business.html`, fill in the blank street address or delete that line.
+
 Good Neighbor Couv
 A free AI starter kit for your shop.
 hello@alxo.city
