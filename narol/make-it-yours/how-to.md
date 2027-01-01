@@ -10,7 +10,13 @@ This kit is a set of notes and a starter prompt you can paste into a chat tool. 
 4. Ask a question a customer might ask.
 5. If an answer looks wrong, edit `knowledge.md` and paste it into the data block again.
 
+The how-to page also has a Copy everything button. It copies the starter prompt and the shop file together. If the button does nothing, select the text and copy it. The separate downloads stay.
+
 Do not paste customer names, contact info, or private details into the chat tool. Review AI answers before using them.
+
+## Save it for next time
+
+Optional. If the chat tool can keep a project or saved instructions, put the starter prompt there and add `knowledge.md`, so you do not paste both into every new chat. If you do not see that setting, paste them into a new chat.
 
 ## When you might want help
 

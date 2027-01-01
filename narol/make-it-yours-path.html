@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex, nofollow">
+<title>Make it yours</title>
+<link rel="stylesheet" href="../themes/default.css">
+<link rel="stylesheet" href="../themes/narol.css">
+</head>
+<body>
+<div class="wrap">
+<h1>Make it yours</h1>
+<p class="lede">Fill in the shop file, then put one piece on your site. The full notes stay on the how-to page.</p>
+<p class="first-step"><strong>Recommended first step:</strong> open the blank outline and fill in one section you know.</p>
+<section class="checklist" data-path="yours">
+<h2>Checklist</h2>
+<p class="progress-label" id="yours-progress-label">0 of 3 steps done</p>
+<div class="progress" role="progressbar" aria-labelledby="yours-progress-label" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0"><span></span></div>
+<p class="progress-live" aria-live="polite"></p>
+<ol class="checks">
+<li class="check"><input id="yours-fill" type="checkbox" data-step="fill"><label for="yours-fill">Fill in one blank on the knowledge template.<span class="step-badge" hidden>One fact filled</span><span class="seen">What you'll see: one section with a fact you confirmed, and the other blanks left marked.</span></label></li>
+<li class="check"><input id="yours-paste" type="checkbox" data-step="paste"><label for="yours-paste">Paste the updated shop file into the chat prompt.<span class="step-badge" hidden>Your info</span><span class="seen">What you'll see: answers that use the fact you added.</span></label></li>
+<li class="check"><input id="yours-snippet" type="checkbox" data-step="snippet"><label for="yours-snippet">Paste one snippet onto your site, or send it to your web person.<span class="step-badge" hidden>On your site</span><span class="seen">What you'll see: the same Open now, checker, or FAQ piece on a page you control.</span></label></li>
+</ol>
+<p>Progress stays in this browser only. There is no account, and nothing is sent.</p>
+</section>
+<h2>Where to go</h2>
+<ul>
+<li><a href="make-it-yours/knowledge-template.md">Blank knowledge outline</a></li>
+<li><a href="make-it-yours/knowledge.md">Filled shop file</a></li>
+<li><a href="make-it-yours/how-to.html">Full how-to, including Copy everything and the site snippets</a></li>
+</ul>
+<p>The example-data screens stay view-only. They are not this shop's records.</p>
+<p><a href="./">Back to the shop kit</a></p>
+<footer><p><a href="/">Made by Good Neighbor Couv · free demo</a></p><p><a href="mailto:hello@alxo.city">hello@alxo.city</a></p><p>Know a local business that could use one? Point them to <a href="https://couv.alxo.city">couv.alxo.city</a>.</p></footer>
+<script>
+(function(){
+  const slug = "narol";
+  const key = "gnc-paths-" + slug;
+  function load(){
+    try {
+      const parsed = JSON.parse(localStorage.getItem(key) || "{}");
+      if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return { ok: false, data: {} };
+      return { ok: true, data: parsed };
+    } catch (err) {
+      return { ok: false, data: {} };
+    }
+  }
+  function save(data){
+    try {
+      localStorage.setItem(key, JSON.stringify(data));
+      return true;
+    } catch (err) {
+      return false;
+    }
+  }
+  const box = document.querySelector(".checklist");
+  if (box) {
+    const path = box.getAttribute("data-path");
+    const inputs = Array.from(box.querySelectorAll("input[data-step]"));
+    const bar = box.querySelector(".progress");
+    const fill = bar ? bar.querySelector("span") : null;
+    const label = box.querySelector(".progress-label");
+    const live = box.querySelector(".progress-live");
+    const started = load();
+    let memoryOnly = !started.ok;
+    let done = memoryOnly ? {} : (started.data[path] || {});
+    function paint(announce){
+      let count = 0;
+      const earned = [];
+      inputs.forEach((input) => {
+        const on = !!done[input.getAttribute("data-step")];
+        input.checked = on;
+        const badge = input.parentElement.querySelector(".step-badge");
+        if (badge) badge.hidden = !on;
+        if (on) {
+          count += 1;
+          if (badge) earned.push(badge.textContent);
+        }
+      });
+      if (bar) bar.setAttribute("aria-valuenow", String(count));
+      if (fill) fill.style.width = (inputs.length ? (count / inputs.length) * 100 : 0) + "%";
+      let text = count + " of " + inputs.length + " steps done";
+      if (earned.length) text += ". Earned: " + earned.join(", ");
+      if (label) label.textContent = text;
+      if (announce && live) live.textContent = text;
+    }
+    inputs.forEach((input) => {
+      input.addEventListener("change", () => {
+        const step = input.getAttribute("data-step");
+        if (!memoryOnly) {
+          const latest = load();
+          if (latest.ok) {
+            const stored = latest.data;
+            const current = (stored[path] && typeof stored[path] === "object") ? stored[path] : {};
+            current[step] = input.checked;
+            stored[path] = current;
+            if (save(stored)) {
+              done = current;
+            } else {
+              memoryOnly = true;
+              done[step] = input.checked;
+            }
+          } else {
+            memoryOnly = true;
+            done[step] = input.checked;
+          }
+        } else {
+          done[step] = input.checked;
+        }
+        paint(true);
+      });
+    });
+    paint(false);
+  }
+  document.querySelectorAll(".copy-everything").forEach((button) => {
+    button.addEventListener("click", async () => {
+      const area = document.getElementById(button.getAttribute("data-copy"));
+      const status = button.parentElement.querySelector(".copy-status");
+      if (!area) return;
+      try {
+        await navigator.clipboard.writeText(area.value);
+        if (status) status.textContent = "Copied the starter prompt and the shop file.";
+      } catch (err) {
+        area.focus();
+        area.select();
+        if (status) status.textContent = "Select the text and copy it.";
+      }
+    });
+  });
+  document.querySelectorAll(".copy-prompt").forEach((button) => {
+    button.addEventListener("click", async () => {
+      const area = document.getElementById(button.getAttribute("data-copy"));
+      const status = button.parentElement.querySelector(".copy-status");
+      if (!area) return;
+      try {
+        await navigator.clipboard.writeText(area.value);
+        if (status) status.textContent = "Copied.";
+      } catch (err) {
+        area.focus();
+        area.select();
+        if (status) status.textContent = "Select the text and copy it.";
+      }
+    });
+  });
+})();
+</script>
+</div>
+</body>
+</html>
