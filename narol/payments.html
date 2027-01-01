@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex, nofollow">
+<title>NAROL Heating &amp; Cooling POS and payments</title>
+<link rel="stylesheet" href="../themes/default.css">
+<link rel="stylesheet" href="../themes/narol.css">
+</head>
+<body>
+<div class="wrap">
+<h1><svg class="icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M2.4 4.2h11.2v7.6H2.4zm1.3 1.4v1.6h8.6V5.6zm0 3.2v1.6h3.4V8.8z"/></svg>POS and payments</h1>
+<p class="badge">Example data</p>
+<p class="print-example">Example data</p>
+<p>This page reads a fictional payments CSV for the example week of December 21-27, 2026. It does not connect to Square, Clover, QuickBooks, or any other live system, and it does not take a file from you.</p>
+<h2>Typical export columns</h2>
+<p>A POS or payments CSV often includes the date, invoice id, job id, customer, service, amount, method, and status.</p>
+<p class="scroll-note">Scroll sideways to see every column.</p>
+<div class="sheet-wrap" tabindex="0" role="region" aria-label="Example payments export"><table class="sheet">
+<thead><tr><th scope="col">date</th><th scope="col">invoice_id</th><th scope="col">job_id</th><th scope="col">customer</th><th scope="col">service</th><th scope="col">amount</th><th scope="col">method</th><th scope="col">status</th></tr></thead>
+<tbody>
+<tr><td>2026-12-21</td><td>INV-1001</td><td>J-201</td><td>Riley Sample</td><td>Example furnace tune-up</td><td>149.00</td><td>card</td><td>paid</td></tr>
+<tr><td>2026-12-21</td><td>INV-1002</td><td>J-202</td><td>Alex Sample</td><td>Example AC diagnostic</td><td>129.00</td><td>cash</td><td>paid</td></tr>
+<tr><td>2026-12-22</td><td>INV-1003</td><td>J-203</td><td>Jordan Sample</td><td>Example filter visit</td><td>69.00</td><td>card</td><td>paid</td></tr>
+<tr><td>2026-12-23</td><td>INV-1004</td><td>J-204</td><td>Casey Sample</td><td>Example furnace tune-up</td><td>149.00</td><td>card</td><td>unpaid</td></tr>
+<tr><td>2026-12-23</td><td>INV-1005</td><td>J-205</td><td>Morgan Sample</td><td>Example AC diagnostic</td><td>129.00</td><td>card</td><td>paid</td></tr>
+<tr><td>2026-12-23</td><td>INV-1006</td><td>J-206</td><td>Pat Example</td><td>Example filter visit</td><td>69.00</td><td>cash</td><td>paid</td></tr>
+<tr><td>2026-12-24</td><td>INV-1007</td><td>J-207</td><td>Alex Sample</td><td>Example furnace tune-up</td><td>149.00</td><td>card</td><td>paid</td></tr>
+<tr><td>2026-12-26</td><td>INV-1008</td><td>J-208</td><td>Jordan Sample</td><td>Example AC diagnostic</td><td>129.00</td><td>card</td><td>paid</td></tr>
+</tbody>
+</table></div>
+<h2>Sales by day</h2>
+<p id="paid-total">Paid sales: $823.00</p>
+<div class="sheet-wrap" tabindex="0" role="region" aria-label="Sales by day"><table class="sheet">
+<thead><tr><th scope="col">Date</th><th scope="col">Paid sales</th></tr></thead><tbody>
+<tr><th scope="row">2026-12-21</th><td>$278.00</td></tr>
+<tr><th scope="row">2026-12-22</th><td>$69.00</td></tr>
+<tr><th scope="row">2026-12-23</th><td>$198.00</td></tr>
+<tr><th scope="row">2026-12-24</th><td>$149.00</td></tr>
+<tr><th scope="row">2026-12-26</th><td>$129.00</td></tr>
+</tbody>
+</table></div>
+<h2>Sales by service</h2>
+<div class="sheet-wrap" tabindex="0" role="region" aria-label="Sales by service"><table class="sheet">
+<thead><tr><th scope="col">Service</th><th scope="col">Paid sales</th></tr></thead><tbody>
+<tr><th scope="row">Example furnace tune-up</th><td>$298.00</td></tr>
+<tr><th scope="row">Example AC diagnostic</th><td>$387.00</td></tr>
+<tr><th scope="row">Example filter visit</th><td>$138.00</td></tr>
+</tbody>
+</table></div>
+<h2>Outstanding invoices</h2>
+<p id="unpaid-total">Unpaid: $149.00</p>
+<div class="sheet-wrap" tabindex="0" role="region" aria-label="Outstanding invoices"><table class="sheet">
+<thead><tr><th scope="col">Invoice</th><th scope="col">Customer</th><th scope="col">Amount</th></tr></thead><tbody>
+<tr><th scope="row">INV-1004</th><td>Casey Sample</td><td>$149.00</td></tr>
+</tbody>
+</table></div>
+<h2>Payment mix</h2>
+<div class="sheet-wrap" tabindex="0" role="region" aria-label="Payment mix"><table class="sheet">
+<thead><tr><th scope="col">Method</th><th scope="col">Paid sales</th></tr></thead><tbody>
+<tr><th scope="row">card</th><td>$625.00</td></tr>
+<tr><th scope="row">cash</th><td>$198.00</td></tr>
+</tbody>
+</table></div>
+<h2>Accounting, payroll, and tax</h2>
+<p>This demo does not export data. Export your own transactions from your POS and give that file to your accountant.</p>
+<p>Payroll and tax stay with your accountant and the payroll or tax tools they use. This page does not run payroll, file taxes, or give tax advice.</p>
+<p>These example rows stay on this page. Read <a href="privacy.html">Privacy, ownership, and leaving</a>.</p>
+<p><a href="try.html">Back to example data</a></p>
+<p><a href="index.html">Back to the AI starter kit</a></p>
+<footer><p><a href="/">Made by Good Neighbor Couv · free demo</a></p><p><a href="mailto:hello@alxo.city">hello@alxo.city</a></p></footer>
+</div>
+</body>
+</html>

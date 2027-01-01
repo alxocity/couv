@@ -154,10 +154,33 @@ button { margin-top: .8rem; padding: .6rem .9rem; border: 0; border-radius: .5re
 .step-badge[hidden] { display: none; }
 .seen { display: block; color: var(--muted); font-weight: 500; font-size: .92rem; }
 .example-scenario .badge { position: static; width: auto; margin: 0 0 .6rem; padding: .35rem .55rem; border-radius: .4rem; }
+.sheet-wrap { overflow-x: auto; margin: .6rem 0 1rem; }
+.sheet { width: 100%; min-width: 36rem; border-collapse: collapse; }
+.sheet th, .sheet td { border-bottom: 1px solid var(--line); padding: .45rem .35rem; text-align: left; vertical-align: top; white-space: nowrap; }
+.scroll-note { color: var(--muted); font-size: .92rem; }
+.draft { margin: .45rem 0 0; padding: .7rem .8rem; background: var(--card); border: 1px solid var(--line); border-radius: .75rem; }
+.follow-card { margin: .8rem 0; padding: .8rem .9rem; background: var(--card); border: 1px solid var(--line); border-radius: .75rem; break-inside: avoid; }
+.follow-card h3 { margin: 0 0 .35rem; font-size: 1.05rem; }
+.follow-card p { margin: .3rem 0; }
+.example-note { font-weight: 800; }
+.print-example { display: none; }
+.stats { display: grid; gap: .6rem; margin: .8rem 0 1rem; }
+.stat { margin: 0; padding: .8rem .9rem; background: var(--card); border: 1px solid var(--line); border-radius: .75rem; }
+.stat strong { display: block; font-size: 1.35rem; }
 @media (min-width: 40rem) {
   .wrap { width: min(40rem, calc(100% - 3rem)); padding-top: 3.5rem; }
 }
 @media print {
-  .badge, .chips, #print-estimate, footer, .answer { display: none; }
-  body, .wrap { background: #fff; color: #111; }
+  .chips, #print-estimate, footer, .answer, .print-hide, .scroll-note { display: none; }
+  .badge, .example-note { display: block; position: static; width: auto; margin: 0 0 1rem; background: #fff; color: #111; border: 2px solid #111; }
+  .print-example { display: block; position: fixed; left: 0; right: 0; bottom: 0; margin: 0; padding: .35rem; background: #fff; color: #111; border-top: 2px solid #111; font-weight: 800; text-align: center; }
+  html, body, .wrap, .stat, .follow-card, .draft, .sheet, .sheet th, .sheet td { background: #fff; color: #111; }
+  a { color: #111; }
+  .stat, .follow-card, .draft { border-color: #111; }
+  .sheet { min-width: 0; font-size: .75rem; }
+  .sheet th, .sheet td { white-space: normal; }
+  .sheet-wrap { overflow: visible; }
+  .follow-card { break-inside: avoid; }
+  h1, h2, h3 { break-after: avoid; }
+  .wrap { padding-bottom: 2.5rem; }
 }
